@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuaca & Kualitas Udara</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script><script src="script.js" defer></script>
+</head>
+<body>
+<header class="header"><div><span class="eyebrow">OPEN-METEO • DASHBOARD</span><h1>Cuaca & Kualitas Udara</h1><p>Pantau kondisi cuaca dan polusi udara dari data API aktual.</p></div></header>
+<div class="search-wrap"><form id="searchForm"><input id="cityInput" placeholder="Masukkan nama kota..." value="Medan" aria-label="Nama kota"><button type="submit">Cari</button></form><div id="status" role="status"></div></div>
+<nav class="tabs"><button class="tab active" data-section="weatherSection">☀️ Cuaca</button><button class="tab" data-section="airSection">🌫️ Kualitas Udara</button></nav>
+<main>
+<section id="weatherSection" class="section active">
+<div class="heading"><div><span class="eyebrow">WEATHER OVERVIEW</span><h2 id="weatherCity">Medan</h2></div><span class="pill">Weather API</span></div>
+<div class="weather-main"><div><div id="weatherIcon" class="weather-icon">🌤️</div><div id="weatherCondition" class="condition">Memuat...</div></div><div><div id="temperature" class="big-number">--°C</div><small>Suhu saat ini</small></div></div>
+<div class="cards four"><article class="card"><span>💧 Kelembapan</span><strong id="humidity">--%</strong></article><article class="card"><span>💨 Angin</span><strong id="wind">-- km/j</strong></article><article class="card"><span>🌧️ Peluang hujan</span><strong id="rain">--%</strong></article><article class="card"><span>🕒 Waktu data</span><strong id="weatherTime">--</strong></article></div>
+<article class="card chart-card"><div class="heading"><div><h3>Perbandingan Suhu per Jam</h3><p>Prakiraan suhu hourly dari Weather API</p></div></div><canvas id="temperatureChart"></canvas></article>
+<div class="card"><h3>Prakiraan per jam</h3><div id="hourlyWeather" class="hourly-list"></div></div>
+</section>
+<section id="airSection" class="section">
+<div class="heading"><div><span class="eyebrow">AIR QUALITY OVERVIEW</span><h2 id="airCity">Medan</h2></div><span class="pill">Air Quality API</span></div>
+<div class="air-main card"><div><span class="eyebrow">US AQI</span><div id="aqi" class="big-number">--</div><span id="aqiLevel" class="pill">Memuat...</span><p id="aqiDescription">Indeks kualitas udara</p></div><div class="aqi-meter"><div id="aqiBar"></div></div></div>
+<div class="cards four"><article class="card"><span>PM2.5</span><strong id="pm25">-- µg/m³</strong></article><article class="card"><span>PM10</span><strong id="pm10">-- µg/m³</strong></article><article class="card"><span>NO₂</span><strong id="no2">-- µg/m³</strong></article><article class="card"><span>O₃</span><strong id="o3">-- µg/m³</strong></article></div>
+<article class="card chart-card"><div class="heading"><div><h3>Perbandingan Konsentrasi Polutan</h3><p>Data aktual hourly terdekat dari Air Quality API</p></div></div><canvas id="pollutantChart"></canvas></article>
+<article class="card chart-card"><h3>PM2.5 selama 24 jam</h3><canvas id="pmChart"></canvas></article>
+<article class="card"><h3>Prakiraan PM2.5 5 hari</h3><div id="airForecast" class="forecast-list"></div><p class="note">Nilai prakiraan berasal dari API. Estimasi rata-rata harian ditampilkan sebagai informasi, bukan pengukuran resmi.</p></article>
+</section>
+</main><footer>Data cuaca dan kualitas udara: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Grafik Chart.js.</footer>
+</body></html>
